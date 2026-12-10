@@ -1,0 +1,37 @@
+name: IndexNow Submit
+
+on:
+  workflow_run:
+    workflows: ["Deploy MkDocs to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      changed_only:
+        description: "Submit only URLs changed in HEAD"
+        required: false
+        type: boolean
+        default: false
+
+env:
+  INDEXNOW_KEY: "afab7697-0632-4c75-a61c-17ca32070d60"
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Submit URLs to IndexNow
+        run: |
+          ARGS="--key $INDEXNOW_KEY"
+          if [ "${{ github.event_name }}" = "workflow_run" ] || [ "${{ github.event.inputs.changed_only }}" = "true" ]; then
+            ARGS="$ARGS --changed-only"
+          fi
+          python scripts/indexnow_submit.py $ARGS
