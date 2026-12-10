@@ -1,0 +1,13 @@
+{% set zh = config.theme.language == 'zh' %}
+{% set label = '搜索论文' if zh else 'Search papers' %}
+<dialog id="quick-search" aria-labelledby="quick-search-title" lang="{{ 'zh' if zh else 'en' }}">
+  <div class="quick-search-heading">
+    <label id="quick-search-title" for="quick-search-query">{{ label }}</label>
+    <form method="dialog">
+      <button type="submit" aria-label="{{ '关闭' if zh else 'Close' }}">×</button>
+    </form>
+  </div>
+  <input id="quick-search-query" type="search" placeholder="Transformer, ResNet…" autocomplete="off" autofocus>
+  <p id="quick-search-status" role="status"></p>
+  <ul id="quick-search-results"></ul>
+</dialog>

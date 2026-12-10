@@ -12,6 +12,8 @@ hide:
 
 > 共 **131** 篇，按时代 + 年份倒序排列
 
+<!-- reading-paths -->
+
 ## Era 5 · 大模型时代 (2023-present) <small>40 篇</small>
 
 - **2026** · [Claude Fable 5 / Mythos 5：当同一个模型因 safeguards 被分成两种产品](era5_genai_explosion/2026_claude_fable5.md)

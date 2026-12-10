@@ -1,4 +1,5 @@
 name: IndexNow Submit
+run-name: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && format('IndexNow checkpoint {0}', github.event.workflow_run.head_sha) || 'IndexNow non-checkpoint run' }}
 
 on:
   workflow_run:
@@ -20,10 +21,14 @@ permissions:
   actions: read
   contents: read
 
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
+
 jobs:
   submit:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,20 +41,30 @@ jobs:
           python-version: "3.11"
 
       - name: Submit URLs to IndexNow
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          DEPLOY_RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
           MANUAL_CHANGED_ONLY: ${{ inputs.changed_only }}
         run: |
           args=(--key "$INDEXNOW_KEY")
           if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
-            base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=100" |
-              jq -r --argjson run "$DEPLOY_RUN_NUMBER" '[.workflow_runs[] | select(.run_number < $run)] | max_by(.run_number) | .head_sha // empty')
-            if [[ -n "$base" ]] && git cat-file -e "$base^{commit}"; then
-              echo "Comparing deployed revision $(git rev-parse HEAD) with $base"
+            # Only successful automatic runs can advance the checkpoint. A
+            # failed run or a manual partial submission must not hide changes.
+            candidates=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow-submit.yml/runs?branch=main&event=workflow_run&status=success&per_page=100" \
+              --jq '.workflow_runs[].display_title | select(test("^IndexNow checkpoint [0-9a-f]{40}$")) | split(" ") | last')
+            base=''
+            while IFS= read -r candidate; do
+              if [[ -n "$candidate" ]] && git merge-base --is-ancestor "$candidate" HEAD; then
+                if [[ -z "$base" ]] || git merge-base --is-ancestor "$base" "$candidate"; then
+                  base="$candidate"
+                fi
+              fi
+            done <<< "$candidates"
+            if [[ -n "$base" ]]; then
+              echo "Comparing deployed revision $(git rev-parse HEAD) with successful submission $base"
               args+=(--base "$base")
             else
-              echo "Previous deployment revision unavailable; submitting all current pages"
+              echo "No successful submission checkpoint in this revision's history; submitting all current pages"
             fi
           elif [[ "$MANUAL_CHANGED_ONLY" == true ]]; then
             args+=(--changed-only)

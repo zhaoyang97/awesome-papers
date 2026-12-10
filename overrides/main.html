@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 
+{% block header %}
+  {{ super() }}
+  {% include 'partials/quick-search.html' %}
+{% endblock %}
+
 {# Suppress Material's default relative-URL <link rel="alternate" hreflang=...>
    loop (which duplicates and conflicts with our exact per-page absolute URL
    hreflang tags emitted in extrahead). The header language switcher still uses
@@ -31,11 +36,10 @@
 
 {% block content %}
   {% if page and page.is_homepage %}
-    {# Place the routes before the long era catalog, after the introduction. #}
-    {% set intro, marker, catalog = page.content.partition('<h2 ') %}
+    {% set intro, marker, catalog = page.content.partition('<!-- reading-paths -->') %}
     {{ intro }}
     {% include 'partials/reading-paths.html' %}
-    {{ marker }}{{ catalog }}
+    {{ catalog }}
   {% else %}
     {{ super() }}
     {% include 'partials/reading-paths.html' %}
@@ -334,8 +338,12 @@
     "isAccessibleForFree": true,
     "learningResourceType": {{ ('AI paper deep-dive note' if config.theme.language == 'en' else '论文深度解读笔记') | tojson }},
     "genre": {{ ('AI / Machine Learning' if config.theme.language == 'en' else '人工智能 / 机器学习') | tojson }},
-    "datePublished": {{ (page.meta.date | default(config.extra.build_date | default(''))) | string | tojson }},
-    "dateModified": {{ (page.meta.date | default(config.extra.build_date | default(''))) | string | tojson }},
+    {% if page.meta.site_date_published %}
+    "datePublished": {{ page.meta.site_date_published | tojson }},
+    {% endif %}
+    {% if page.meta.site_date_modified %}
+    "dateModified": {{ page.meta.site_date_modified | tojson }},
+    {% endif %}
     {% if _kw %}
     "keywords": {{ (_kw | join(', ')) | tojson }},
     "about": [

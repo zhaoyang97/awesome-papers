@@ -61,6 +61,8 @@ def on_page_context(context, page, config, **kwargs):
         return {"url": urls[step[0]], "title": step[1], "reason": step[2 + lang]}
 
     if page.is_homepage:
+        if page.content.count("<!-- reading-paths -->") != 1:
+            raise PluginError("Homepage must contain exactly one <!-- reading-paths --> slot")
         context["reading_paths"] = [
             {"id": route_id, "title": title[lang], "steps": [entry(step) for step in steps]}
             for route_id, title, steps in ROUTES

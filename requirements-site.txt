@@ -1,0 +1,5 @@
+mkdocs==1.6.1
+mkdocs-material==9.7.6
+Markdown==3.9
+pymdown-extensions==10.21.2
+Jinja2==3.1.6

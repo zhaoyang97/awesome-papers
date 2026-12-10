@@ -6,6 +6,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -14,6 +15,7 @@ from urllib.parse import quote
 HOST = "awesome.papernotes.org"
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 ROOT = Path(__file__).resolve().parents[1]
+RETRY_DELAYS = (15, 30, 60)
 
 
 def _md_to_url(rel_path: str) -> str | None:
@@ -44,7 +46,7 @@ def _all_pages():
 
 def _changes_site_output(path):
     return path.startswith(("hooks/", "overrides/")) or path in {
-        "mkdocs_zh.yml", "mkdocs_en.yml", ".github/workflows/deploy.yml"
+        "mkdocs_zh.yml", "mkdocs_en.yml", "requirements-site.txt", ".github/workflows/deploy.yml"
     }
 
 
@@ -63,7 +65,7 @@ def collect_urls(base=None):
             print("IndexNow scope: all current pages (build inputs changed), plus changed URLs")
             pages = _all_pages()
         else:
-            print("IndexNow scope: URLs changed since the previous deployed revision")
+            print("IndexNow scope: URLs changed since the previous successful submission")
             pages = ()
     urls = {u for path in changes if (u := _md_to_url(path))}
     urls.update(u for path in pages if (u := _md_to_url(path)))
@@ -89,24 +91,36 @@ def submit_indexnow(urls: list[str], key: str, dry_run: bool) -> int:
         headers={"Content-Type": "application/json; charset=utf-8"},
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            print(f"IndexNow submitted {len(urls)} URLs -> HTTP {resp.status}")
-            return 0
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", "ignore")
-        print(f"IndexNow HTTP {exc.code}: {body}", file=sys.stderr)
-        return 1
-    except urllib.error.URLError as exc:
-        print(f"IndexNow request failed: {exc.reason}", file=sys.stderr)
-        return 1
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                print(f"IndexNow submitted {len(urls)} URLs -> HTTP {resp.status}")
+                return 0
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", "replace")
+            exc.close()
+            try:
+                details = json.loads(body)
+            except ValueError:
+                details = None
+            pending = (exc.code == 403 and isinstance(details, dict)
+                       and details.get("errorCode") == "SiteVerificationNotCompleted")
+            if not pending or attempt == len(RETRY_DELAYS):
+                print(f"IndexNow HTTP {exc.code}: {body}", file=sys.stderr)
+                return 1
+            delay = RETRY_DELAYS[attempt]
+            print(f"IndexNow verification pending; retrying in {delay}s", flush=True)
+            time.sleep(delay)
+        except urllib.error.URLError as exc:
+            print(f"IndexNow request failed: {exc.reason}", file=sys.stderr)
+            return 1
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key", required=True)
     scope = parser.add_mutually_exclusive_group()
-    scope.add_argument("--base", help="SHA or revision of the previous successful deployment")
+    scope.add_argument("--base", help="SHA or revision of the previous successful submission")
     scope.add_argument("--changed-only", action="store_true", help="Compare HEAD with its parent")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

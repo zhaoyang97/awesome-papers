@@ -12,6 +12,8 @@ hide:
 
 > **131** notes total, grouped by era then sorted by year (newest first)
 
+<!-- reading-paths -->
+
 ## Era 5 · Large Model Era (2023-present) <small>40 notes</small>
 
 - **2026** · [Claude Fable 5 / Mythos 5: When Safeguards Split One Model into Two Products](era5_genai_explosion/2026_claude_fable5.md)

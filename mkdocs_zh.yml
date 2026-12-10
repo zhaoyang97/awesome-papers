@@ -25,9 +25,12 @@ watch:
   - hooks
 
 hooks:
-  - hooks/set_build_date.py
+  - hooks/page_dates.py
   - hooks/seo_metadata.py
   - hooks/reading_paths.py
+  - hooks/quick_search.py
+
+plugins: []
 
 theme:
   name: material
@@ -54,8 +57,6 @@ theme:
     - navigation.top
     - navigation.instant
     - navigation.tracking
-    - search.suggest
-    - search.highlight
     - content.code.copy
     - toc.follow
 
@@ -85,11 +86,14 @@ markdown_extensions:
       permalink: true
 
 extra_javascript:
+  - path: assets/quick-search.js
+    defer: true
   - path: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
     defer: true
 
 extra_css:
   - stylesheets/extra.css
+  - assets/quick-search.css
 
 extra:
   homepage_title: Awesome AI Papers｜经典 AI 论文深度解读
