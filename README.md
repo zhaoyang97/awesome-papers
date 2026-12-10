@@ -8,16 +8,17 @@
 
 - 中文站：<https://awesome.papernotes.org/>
 - English site: <https://awesome.papernotes.org/en/>
+- 顶会论文精选 Top 100：[按领域阅读](https://papernotes.org/topics/)（[LLM](https://papernotes.org/topics/llm/) · [多模态 VLM](https://papernotes.org/topics/multimodal_vlm/) · [视觉感知](https://papernotes.org/topics/vision_perception/) · [自动驾驶](https://papernotes.org/topics/autonomous_driving/)）
 
 **进度**：当前 **131** 篇深度笔记，覆盖 5 个时代（1958 → 2026）。
 
 | 时代 | 时间范围 | 主题代表 | 收录数 |
 |------|----------|----------|--------|
-| Era 1 · 神经网络萌芽 | 1957-2011 | Perceptron / Backprop / SVM / LSTM / LeNet / ImageNet | 14 |
-| Era 2 · 深度学习复兴 | 2012-2016 | AlexNet / Word2Vec / GAN / Attention / ResNet / AlphaGo | 24 |
-| Era 3 · 注意力机制 | 2017-2019 | Transformer / AlphaZero / BERT / GPT / PPO / Mask R-CNN | 20 |
-| Era 4 · 基础模型 | 2020-2022 | GPT-3 / DDPM / ViT / CLIP / AlphaFold2 / Stable Diffusion / CoT | 33 |
-| Era 5 · 大模型时代 | 2023-present | LLaMA / SAM / DPO / Mamba / Sora / o1 / DeepSeek-R1 | 40 |
+| [Era 1 · 神经网络萌芽](https://awesome.papernotes.org/era1_foundations/) | 1957-2011 | Perceptron / Backprop / SVM / LSTM / LeNet / ImageNet | 14 |
+| [Era 2 · 深度学习复兴](https://awesome.papernotes.org/era2_deep_renaissance/) | 2012-2016 | AlexNet / Word2Vec / GAN / Attention / ResNet / AlphaGo | 24 |
+| [Era 3 · 注意力机制](https://awesome.papernotes.org/era3_attention/) | 2017-2019 | Transformer / AlphaZero / BERT / GPT / PPO / Mask R-CNN | 20 |
+| [Era 4 · 基础模型](https://awesome.papernotes.org/era4_foundation_models/) | 2020-2022 | GPT-3 / DDPM / ViT / CLIP / AlphaFold2 / Stable Diffusion / CoT | 33 |
+| [Era 5 · 大模型时代](https://awesome.papernotes.org/era5_genai_explosion/) | 2023-present | LLaMA / SAM / DPO / Mamba / Sora / o1 / DeepSeek-R1 | 40 |
 
 ---
 

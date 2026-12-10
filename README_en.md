@@ -8,16 +8,17 @@ A **bilingual (Chinese + English)** deep-reading project that writes "biographie
 
 - English site: <https://awesome.papernotes.org/en/>
 - Chinese site: <https://awesome.papernotes.org/>
+- Conference Top 100 by Topic: [Browse All Topics](https://en.papernotes.org/topics/) ([LLM](https://en.papernotes.org/topics/llm/) · [Multimodal VLM](https://en.papernotes.org/topics/multimodal_vlm/) · [Visual Perception](https://en.papernotes.org/topics/vision_perception/) · [Autonomous Driving](https://en.papernotes.org/topics/autonomous_driving/))
 
 **Progress**: **131** deep notes so far, covering 5 eras (1958 → 2026).
 
 | Era | Time range | Representative works | Notes |
 |------|----------|----------|--------|
-| Era 1 · Foundations | 1957-2011 | Perceptron / Backprop / SVM / LSTM / LeNet / ImageNet | 14 |
-| Era 2 · Deep Renaissance | 2012-2016 | AlexNet / Word2Vec / GAN / Attention / ResNet / AlphaGo | 24 |
-| Era 3 · Attention Era | 2017-2019 | Transformer / AlphaZero / BERT / GPT / PPO / Mask R-CNN | 20 |
-| Era 4 · Foundation Models | 2020-2022 | GPT-3 / DDPM / ViT / CLIP / AlphaFold2 / Stable Diffusion / CoT | 33 |
-| Era 5 · Large Model Era | 2023-present | LLaMA / SAM / DPO / Mamba / Sora / o1 / DeepSeek-R1 | 40 |
+| [Era 1 · Foundations](https://awesome.papernotes.org/en/era1_foundations/) | 1957-2011 | Perceptron / Backprop / SVM / LSTM / LeNet / ImageNet | 14 |
+| [Era 2 · Deep Renaissance](https://awesome.papernotes.org/en/era2_deep_renaissance/) | 2012-2016 | AlexNet / Word2Vec / GAN / Attention / ResNet / AlphaGo | 24 |
+| [Era 3 · Attention Era](https://awesome.papernotes.org/en/era3_attention/) | 2017-2019 | Transformer / AlphaZero / BERT / GPT / PPO / Mask R-CNN | 20 |
+| [Era 4 · Foundation Models](https://awesome.papernotes.org/en/era4_foundation_models/) | 2020-2022 | GPT-3 / DDPM / ViT / CLIP / AlphaFold2 / Stable Diffusion / CoT | 33 |
+| [Era 5 · Large Model Era](https://awesome.papernotes.org/en/era5_genai_explosion/) | 2023-present | LLaMA / SAM / DPO / Mamba / Sora / o1 / DeepSeek-R1 | 40 |
 
 ---
 
