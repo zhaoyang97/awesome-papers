@@ -2,12 +2,7 @@ site_name: Awesome AI Papers
 site_url: https://awesome.papernotes.org/
 site_description: 从感知机、反向传播到 Transformer、扩散模型和推理模型，按年代浏览经典 AI 论文的中文深度解读，了解它们的突破、失败与影响。
 site_author: papernotes.org
-copyright: >
-  © 2025-2026 papernotes.org<br>
-  <a href="https://github.com/zhaoyang97/awesome-papers">GitHub</a> ·
-  <a href="https://papernotes.org/">paper-notes</a> ·
-  <a href="https://en.papernotes.org/">paper-notes-en</a> ·
-  <a href="https://github.com/zhaoyang97/papers-with-notes">papers-with-notes</a>
+copyright: © 2025-2026 papernotes.org
 repo_url: https://github.com/zhaoyang97/awesome-papers
 repo_name: Star on GitHub
 docs_dir: docs_zh
@@ -105,9 +100,6 @@ extra:
     - name: English
       link: /en/
       lang: en
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/
 
 nav:
   - 首页: index.md

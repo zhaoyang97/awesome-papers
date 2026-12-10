@@ -1,18 +1,5 @@
 {% set zh = config.theme.language == 'zh' %}
-{% if reading_paths %}
-<section aria-labelledby="reading-paths">
-  <h2 id="reading-paths">{{ '从这里开始' if zh else 'Start here' }}</h2>
-  <p>{{ '想弄懂一个主题？按下面的顺序读。' if zh else 'Pick a topic and follow the papers in order.' }}</p>
-  {% for route in reading_paths %}
-  <h3 id="path-{{ route.id }}">{{ route.title | e }}</h3>
-  <ol>
-    {% for step in route.steps %}
-    <li><a href="{{ step.url | url }}">{{ step.title | e }}</a> — {{ step.reason | e }}</li>
-    {% endfor %}
-  </ol>
-  {% endfor %}
-</section>
-{% elif further_reading %}
+{% if further_reading %}
 <section aria-labelledby="further-reading">
   <h2 id="further-reading">{{ '接下来读什么' if zh else 'What to read next' }}</h2>
   <ul>
@@ -20,8 +7,5 @@
     <li><a href="{{ step.url | url }}">{{ step.title | e }}</a> — {{ step.reason | e }}</li>
     {% endfor %}
   </ul>
-  {% if reading_path %}
-  <p><a href="{{ ('' | url) ~ '#path-' ~ reading_path.id }}">{{ '查看完整路线：' if zh else 'Full reading path: ' }}{{ reading_path.title | e }}</a></p>
-  {% endif %}
 </section>
 {% endif %}

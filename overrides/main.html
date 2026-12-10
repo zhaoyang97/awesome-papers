@@ -35,15 +35,8 @@
 {% endblock %}
 
 {% block content %}
-  {% if page and page.is_homepage %}
-    {% set intro, marker, catalog = page.content.partition('<!-- reading-paths -->') %}
-    {{ intro }}
-    {% include 'partials/reading-paths.html' %}
-    {{ catalog }}
-  {% else %}
-    {{ super() }}
-    {% include 'partials/reading-paths.html' %}
-  {% endif %}
+  {{ super() }}
+  {% include 'partials/reading-paths.html' %}
 {% endblock %}
 
 {# Use a localized homepage title without changing the navigation brand. #}

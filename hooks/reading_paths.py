@@ -61,22 +61,15 @@ def on_page_context(context, page, config, **kwargs):
         return {"url": urls[step[0]], "title": step[1], "reason": step[2 + lang]}
 
     if page.is_homepage:
-        if page.content.count("<!-- reading-paths -->") != 1:
-            raise PluginError("Homepage must contain exactly one <!-- reading-paths --> slot")
-        context["reading_paths"] = [
-            {"id": route_id, "title": title[lang], "steps": [entry(step) for step in steps]}
-            for route_id, title, steps in ROUTES
-        ]
         return
 
     name = page.file.name
-    for route_id, title, steps in ROUTES:
+    for _, _, steps in ROUTES:
         ids = [step[0] for step in steps]
         if name in ids:
             index = ids.index(name)
             # Continue forward first, then provide a nearby prerequisite.
             alternatives = list(steps[index + 1:]) + list(reversed(steps[:index]))
-            context["reading_path"] = {"id": route_id, "title": title[lang]}
             context["further_reading"] = [entry(step) for step in alternatives[:2]]
             break
     if name in BRANCHES:

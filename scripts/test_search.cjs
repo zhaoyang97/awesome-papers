@@ -17,7 +17,6 @@ async function main() {
       });
       await page.goto(base);
       assert.deepEqual(catalogRequests, []);
-      assert.equal(await page.locator('section[aria-labelledby="reading-paths"]').count(), 1);
       await page.getByRole('button', { name: label }).click();
       const input = page.getByRole('searchbox');
       const first = page.locator('#quick-search-results a').first();

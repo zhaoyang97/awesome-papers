@@ -2,12 +2,7 @@ site_name: Awesome AI Papers
 site_url: https://awesome.papernotes.org/en/
 site_description: Explore landmark AI papers from perceptrons to Transformers, diffusion, and reasoning models. Read what changed, what failed, and what came next.
 site_author: papernotes.org
-copyright: >
-  © 2025-2026 papernotes.org<br>
-  <a href="https://github.com/zhaoyang97/awesome-papers">GitHub</a> ·
-  <a href="https://papernotes.org/">paper-notes</a> ·
-  <a href="https://en.papernotes.org/">paper-notes-en</a> ·
-  <a href="https://github.com/zhaoyang97/papers-with-notes">papers-with-notes</a>
+copyright: © 2025-2026 papernotes.org
 repo_url: https://github.com/zhaoyang97/awesome-papers
 repo_name: Star on GitHub
 docs_dir: docs_en
