@@ -9,7 +9,7 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import List
+from urllib.parse import quote
 
 HOST = "awesome.papernotes.org"
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
@@ -25,8 +25,9 @@ def _md_to_url(rel_path: str) -> str | None:
         prefix = f"https://{HOST}/en/"
     else:
         return None
-    if not sub.endswith(".md"):
+    if not sub.endswith(".md") or any(part.startswith(".") for part in sub.split("/")):
         return None
+    sub = quote(sub)
     if sub == "index.md":
         return prefix
     if sub.endswith("/index.md"):
@@ -34,32 +35,42 @@ def _md_to_url(rel_path: str) -> str | None:
     return prefix + sub[:-3] + "/"
 
 
-def collect_urls(changed_only: bool) -> List[str]:
-    urls = set()
-    if changed_only:
-        out = subprocess.check_output(
-            ["git", "-C", str(ROOT), "diff", "--name-only", "--diff-filter=AM", "HEAD~1", "HEAD"],
-            text=True,
-        )
-        for line in out.splitlines():
-            u = _md_to_url(line.strip())
-            if u:
-                urls.add(u)
+def _all_pages():
+    for base in ("docs_zh", "docs_en"):
+        for path in (ROOT / base).rglob("*.md"):
+            if path.is_file():
+                yield path.relative_to(ROOT).as_posix()
+
+
+def _changes_site_output(path):
+    return path.startswith(("hooks/", "overrides/")) or path in {
+        "mkdocs_zh.yml", "mkdocs_en.yml", ".github/workflows/deploy.yml"
+    }
+
+
+def collect_urls(base=None):
+    if base is None:
+        print("IndexNow scope: all current pages (no deployment base)")
+        changes = []
+        pages = _all_pages()
     else:
-        for base in ("docs_zh", "docs_en"):
-            for path in (ROOT / base).rglob("*.md"):
-                rel = path.relative_to(ROOT).as_posix()
-                u = _md_to_url(rel)
-                if u:
-                    urls.add(u)
-    # Always include bilingual homepages when submitting
-    if urls or not changed_only:
-        urls.add(f"https://{HOST}/")
-        urls.add(f"https://{HOST}/en/")
+        # Include removals and both ends of renames so Bing can refresh old URLs.
+        changes = subprocess.check_output(
+            ["git", "-C", str(ROOT), "diff", "--name-only", "--no-renames", "-z", base, "HEAD", "--"],
+            text=True,
+        ).split("\0")
+        if any(_changes_site_output(path) for path in changes):
+            print("IndexNow scope: all current pages (build inputs changed), plus changed URLs")
+            pages = _all_pages()
+        else:
+            print("IndexNow scope: URLs changed since the previous deployed revision")
+            pages = ()
+    urls = {u for path in changes if (u := _md_to_url(path))}
+    urls.update(u for path in pages if (u := _md_to_url(path)))
     return sorted(urls)
 
 
-def submit_indexnow(urls: List[str], key: str, dry_run: bool) -> int:
+def submit_indexnow(urls: list[str], key: str, dry_run: bool) -> int:
     if not urls:
         print("No URLs to submit.")
         return 0
@@ -86,15 +97,20 @@ def submit_indexnow(urls: List[str], key: str, dry_run: bool) -> int:
         body = exc.read().decode("utf-8", "ignore")
         print(f"IndexNow HTTP {exc.code}: {body}", file=sys.stderr)
         return 1
+    except urllib.error.URLError as exc:
+        print(f"IndexNow request failed: {exc.reason}", file=sys.stderr)
+        return 1
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key", required=True)
-    parser.add_argument("--changed-only", action="store_true")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--base", help="SHA or revision of the previous successful deployment")
+    scope.add_argument("--changed-only", action="store_true", help="Compare HEAD with its parent")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    urls = collect_urls(args.changed_only)
+    urls = collect_urls("HEAD~1" if args.changed_only else args.base)
     return submit_indexnow(urls, args.key, args.dry_run)
 
 

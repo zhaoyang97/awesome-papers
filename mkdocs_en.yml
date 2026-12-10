@@ -1,6 +1,6 @@
 site_name: Awesome AI Papers
 site_url: https://awesome.papernotes.org/en/
-site_description: Deep interpretations of 100 classic AI papers — History, Failed Baselines, Idea Lineage, Modern Perspective
+site_description: Explore landmark AI papers from perceptrons to Transformers, diffusion, and reasoning models. Read what changed, what failed, and what came next.
 site_author: papernotes.org
 copyright: >
   © 2025-2026 papernotes.org<br>
@@ -17,6 +17,7 @@ docs_dir: docs_en
 validation:
   links:
     absolute_links: ignore
+    unrecognized_links: warn
 
 watch:
   - overrides
@@ -24,6 +25,8 @@ watch:
 
 hooks:
   - hooks/set_build_date.py
+  - hooks/seo_metadata.py
+  - hooks/reading_paths.py
 
 theme:
   name: material
@@ -90,6 +93,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra:
+  homepage_title: Awesome AI Papers | Landmark AI Paper Deep Dives
   generator: false
   alternate:
     - name: 中文

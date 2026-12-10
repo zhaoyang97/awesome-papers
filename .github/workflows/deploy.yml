@@ -31,10 +31,13 @@ jobs:
           pip install mkdocs-material
 
       - name: Build Chinese site (root)
-        run: mkdocs build -f mkdocs_zh.yml -d site
+        run: mkdocs build --strict -f mkdocs_zh.yml -d site
 
       - name: Build English site (/en/)
-        run: mkdocs build -f mkdocs_en.yml -d site/en
+        run: mkdocs build --strict -f mkdocs_en.yml -d site/en
+
+      - name: Check internal links and search titles
+        run: python scripts/check_site.py site
 
       - name: Add CNAME for custom domain
         run: echo "awesome.papernotes.org" > site/CNAME

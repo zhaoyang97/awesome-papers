@@ -8,9 +8,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   {% if page.meta and page.meta.description %}
-    <meta name="description" content="{{ page.meta.description }}">
+    <meta name="description" content="{{ page.meta.description | e }}">
   {% elif config.site_description %}
-    <meta name="description" content="{{ config.site_description }}">
+    <meta name="description" content="{{ config.site_description | e }}">
   {% endif %}
   {% if page.meta and page.meta.author %}
     <meta name="author" content="{{ page.meta.author }}">
@@ -29,10 +29,25 @@
   <link rel="icon" href="{{ config.theme.favicon | url }}">
 {% endblock %}
 
-{# ── Title: avoid duplicating site name on the homepage ── #}
+{% block content %}
+  {% if page and page.is_homepage %}
+    {# Place the routes before the long era catalog, after the introduction. #}
+    {% set intro, marker, catalog = page.content.partition('<h2 ') %}
+    {{ intro }}
+    {% include 'partials/reading-paths.html' %}
+    {{ marker }}{{ catalog }}
+  {% else %}
+    {{ super() }}
+    {% include 'partials/reading-paths.html' %}
+  {% endif %}
+{% endblock %}
+
+{# Use a localized homepage title without changing the navigation brand. #}
 {% block htmltitle %}
 {% if page and page.is_homepage %}
-  <title>{{ config.site_name }}</title>
+  <title>{{ config.extra.homepage_title | default(config.site_name) | e }}</title>
+{% elif page and page.meta.seo_title %}
+  <title>{{ page.meta.seo_title | e }}</title>
 {% else %}
   {{ super() }}
 {% endif %}
@@ -174,7 +189,8 @@
   {% set _is_paper = not page.is_homepage and not _is_index %}
 
   {# Prefer frontmatter `title:` over nav entry / H1 (page.title). #}
-  {% set _seo_title_raw = (page.meta.title if page.meta and page.meta.title else (page.title | default(config.site_name))) %}
+  {% set _paper_title = page.meta.title | default(page.title, true) %}
+  {% set _seo_title_raw = (config.extra.homepage_title | default(config.site_name)) if page.is_homepage else (page.meta.seo_title | default(_paper_title, true)) %}
   {% set _seo_title = _seo_title_raw | e %}
 
   {# Description: frontmatter first, then site_description fallback. #}
@@ -309,7 +325,7 @@
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "name": {{ _seo_title_raw | tojson }},
+    "name": {{ _paper_title | tojson }},
     "headline": {{ _seo_title_raw | tojson }},
     "description": {{ _desc_raw | tojson }},
     "url": {{ page.canonical_url | tojson }},
@@ -341,7 +357,7 @@
     {% if _arxiv %}
     "citation": {
       "@type": "ScholarlyArticle",
-      "name": {{ _seo_title_raw | tojson }},
+      "name": {{ _paper_title | tojson }},
       "url": {{ _arxiv | tojson }}{% if _conf %},
       "publication": {{ _conf | tojson }}{% endif %}{% if _year %},
       "datePublished": {{ _year | string | tojson }}{% endif %}

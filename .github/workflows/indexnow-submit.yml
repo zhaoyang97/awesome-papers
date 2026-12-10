@@ -3,6 +3,7 @@ name: IndexNow Submit
 on:
   workflow_run:
     workflows: ["Deploy MkDocs to GitHub Pages"]
+    branches: [main]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -15,6 +16,10 @@ on:
 env:
   INDEXNOW_KEY: "afab7697-0632-4c75-a61c-17ca32070d60"
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   submit:
     runs-on: ubuntu-latest
@@ -22,16 +27,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Submit URLs to IndexNow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+          MANUAL_CHANGED_ONLY: ${{ inputs.changed_only }}
         run: |
-          ARGS="--key $INDEXNOW_KEY"
-          if [ "${{ github.event_name }}" = "workflow_run" ] || [ "${{ github.event.inputs.changed_only }}" = "true" ]; then
-            ARGS="$ARGS --changed-only"
+          args=(--key "$INDEXNOW_KEY")
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=100" |
+              jq -r --argjson run "$DEPLOY_RUN_NUMBER" '[.workflow_runs[] | select(.run_number < $run)] | max_by(.run_number) | .head_sha // empty')
+            if [[ -n "$base" ]] && git cat-file -e "$base^{commit}"; then
+              echo "Comparing deployed revision $(git rev-parse HEAD) with $base"
+              args+=(--base "$base")
+            else
+              echo "Previous deployment revision unavailable; submitting all current pages"
+            fi
+          elif [[ "$MANUAL_CHANGED_ONLY" == true ]]; then
+            args+=(--changed-only)
           fi
-          python scripts/indexnow_submit.py $ARGS
+          python scripts/indexnow_submit.py "${args[@]}"

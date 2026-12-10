@@ -1,6 +1,6 @@
 site_name: Awesome AI Papers
 site_url: https://awesome.papernotes.org/
-site_description: 100 篇改变 AI 历史的经典论文中文深度解读 — 历史背景 / 失败案例 / 思想史脉络 / 当代视角
+site_description: 从感知机、反向传播到 Transformer、扩散模型和推理模型，按年代浏览经典 AI 论文的中文深度解读，了解它们的突破、失败与影响。
 site_author: papernotes.org
 copyright: >
   © 2025-2026 papernotes.org<br>
@@ -18,6 +18,7 @@ docs_dir: docs_zh
 validation:
   links:
     absolute_links: ignore
+    unrecognized_links: warn
 
 watch:
   - overrides
@@ -25,6 +26,8 @@ watch:
 
 hooks:
   - hooks/set_build_date.py
+  - hooks/seo_metadata.py
+  - hooks/reading_paths.py
 
 theme:
   name: material
@@ -89,6 +92,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra:
+  homepage_title: Awesome AI Papers｜经典 AI 论文深度解读
   generator: false
   alternate:
     - name: 中文
