@@ -64,9 +64,15 @@ def excerpt(text, limit, *, words=False):
     if len(text) <= limit:
         return text
     # Prefer a sentence boundary; otherwise truncate at a word for English.
-    end = max((m.end() for m in re.finditer(r"[。！？]|[.!?](?= )", text[:limit])), default=0)
+    sent_re = r"[。！？]|[.!?](?= |$)"
+    end = max((m.end() for m in re.finditer(sent_re, text[:limit])), default=0)
     if end >= limit * 0.6:
         return text[:end]
+    # Look slightly past limit to finish a sentence cleanly when close to boundary.
+    ext_limit = int(limit * 1.35)
+    first_after = next((m.end() for m in re.finditer(sent_re, text[:ext_limit]) if m.end() >= limit * 0.6), 0)
+    if first_after:
+        return text[:first_after]
     clipped = text[:limit - 1].rstrip()
     if words and " " in clipped and text[limit - 1].isalnum() and clipped[-1].isalnum():
         clipped = clipped.rsplit(" ", 1)[0]
@@ -81,10 +87,11 @@ def search_title(html, page, chinese):
     h1 = re.search(r"<h1(?:\s[^>]*)?>(.*?)</h1>", html, re.DOTALL)
     title = unescape(re.sub(r"<[^>]+>", "", h1.group(1))).removesuffix("¶").strip() if h1 else page.title
     suffix = "｜论文解读" if chinese else " | Paper Deep Dive"
-    limit = 70 - len(suffix)
+    limit = (70 if chinese else 92) - len(suffix)
     if len(title) > limit:
         short = re.split(r"\s+[—–-]\s+|[：:]\s+|：", title, maxsplit=1)[0]
-        if short != title and len(short) <= limit:
+        min_short = 12 if chinese else 28
+        if short != title and min_short <= len(short) <= limit:
             title = short
         else:
             title = excerpt(title, limit, words=not chinese)
