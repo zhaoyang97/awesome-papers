@@ -1,0 +1,42 @@
+# Awesome AI Papers（经典 AI 论文深度解读）
+
+> 收录 131 篇改变 AI 历史的经典论文双语深度解读，覆盖 1958 至今五个时代。每篇长文包含历史背景、研究动机、方法详解、失败基线、关键实验、思想史脉络与当代视角。
+
+可按下方五个时代索引浏览，或直接阅读代表性里程碑论文；站点同时提供完整英文版。
+
+## 核心入口
+
+- [首页（中文）](https://awesome.papernotes.org/): 全部 131 篇经典论文深度解读目录
+- [English Edition](https://awesome.papernotes.org/en/): 完整英文版深度解读（llms.txt: https://awesome.papernotes.org/en/llms.txt）
+
+## 五个时代
+
+- [Era 5 · 大模型时代 (2023-至今)](https://awesome.papernotes.org/era5_genai_explosion/): 40 篇 — LLaMA / SAM / DPO / Mamba / Sora / o1 / DeepSeek-R1
+- [Era 4 · 基础模型 (2020-2022)](https://awesome.papernotes.org/era4_foundation_models/): 33 篇 — GPT-3 / DDPM / ViT / CLIP / AlphaFold2 / Stable Diffusion / CoT
+- [Era 3 · 注意力机制 (2017-2019)](https://awesome.papernotes.org/era3_attention/): 20 篇 — Transformer / AlphaZero / BERT / GPT / PPO / Mask R-CNN
+- [Era 2 · 深度学习复兴 (2012-2016)](https://awesome.papernotes.org/era2_deep_renaissance/): 24 篇 — AlexNet / Word2Vec / GAN / Attention / ResNet / AlphaGo
+- [Era 1 · 神经网络萌芽 (1957-2011)](https://awesome.papernotes.org/era1_foundations/): 14 篇 — Perceptron / Backprop / SVM / LSTM / LeNet / ImageNet
+
+## 代表性长文
+
+- [LLaMA — 用更小参数 + 更多 token 让开源 LLM 第一次追平 GPT-3](https://awesome.papernotes.org/era5_genai_explosion/2023_llama/)
+- [DeepSeek-R1 — 纯强化学习如何让开源 LLM 学会推理](https://awesome.papernotes.org/era5_genai_explosion/2025_deepseek_r1/)
+- [GPT-3 — 175B 让 prompting 成为新的编程范式](https://awesome.papernotes.org/era4_foundation_models/2020_gpt3/)
+- [CLIP — 4 亿对图文对比让视觉模型听懂自然语言](https://awesome.papernotes.org/era4_foundation_models/2021_clip/)
+- [Transformer — 用注意力埋葬循环神经网络](https://awesome.papernotes.org/era3_attention/2017_transformer/)
+- [BERT — 用掩码语言建模让 NLP 全面进入预训练时代](https://awesome.papernotes.org/era3_attention/2018_bert/)
+- [AlexNet — GPU + ReLU + Dropout 把 ImageNet Top-5 误差砍半](https://awesome.papernotes.org/era2_deep_renaissance/2012_alexnet/)
+- [ResNet — 深度残差学习如何打开 152 层之门](https://awesome.papernotes.org/era2_deep_renaissance/2015_resnet/)
+- [Perceptron — 第一个能从数据中学习的硬件神经元](https://awesome.papernotes.org/era1_foundations/1958_perceptron/)
+- [Backprop — 把多层神经网络从「不可训练」拽进可优化世界](https://awesome.papernotes.org/era1_foundations/1986_backprop/)
+
+## 关联站点
+
+- [AI Paper Notes（中文站）](https://papernotes.org/): 34,000+ 篇 AI 顶会论文结构化笔记
+- [项目门户](https://home.papernotes.org/): 全站总导航与更新日志
+- [Paper Notes MCP](https://github.com/zhaoyang97/paper-notes-mcp): 面向 Agent 的本地离线科研资料库
+- [GitHub 仓库](https://github.com/zhaoyang97/awesome-papers): Awesome AI Papers 开源仓库
+
+## Optional
+
+- [Sitemap](https://awesome.papernotes.org/sitemap.xml): 中文站完整 URL 列表

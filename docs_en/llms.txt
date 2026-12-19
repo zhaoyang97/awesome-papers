@@ -1,0 +1,42 @@
+# Awesome AI Papers (English Edition)
+
+> 131 in-depth biographies of landmark AI papers from 1958 to the present, organized across five eras. Each deep note covers historical context, method details, failed baselines, key experiments, idea lineage, and modern perspective.
+
+Use the era indexes below to browse chronologically, or follow the flagship readings for major paradigm shifts.
+
+## Core Navigation
+
+- [Home (English)](https://awesome.papernotes.org/en/): Complete catalog of 131 landmark paper readings
+- [Home (Chinese)](https://awesome.papernotes.org/): Chinese edition of Awesome AI Papers
+
+## Eras
+
+- [Era 5 · Large Model Era (2023-present)](https://awesome.papernotes.org/en/era5_genai_explosion/): 40 readings — LLaMA / SAM / DPO / Mamba / Sora / o1 / DeepSeek-R1
+- [Era 4 · Foundation Models (2020-2022)](https://awesome.papernotes.org/en/era4_foundation_models/): 33 readings — GPT-3 / DDPM / ViT / CLIP / AlphaFold2 / Stable Diffusion / CoT
+- [Era 3 · Attention Era (2017-2019)](https://awesome.papernotes.org/en/era3_attention/): 20 readings — Transformer / AlphaZero / BERT / GPT / PPO / Mask R-CNN
+- [Era 2 · Deep Renaissance (2012-2016)](https://awesome.papernotes.org/en/era2_deep_renaissance/): 24 readings — AlexNet / Word2Vec / GAN / Attention / ResNet / AlphaGo
+- [Era 1 · Foundations (1957-2011)](https://awesome.papernotes.org/en/era1_foundations/): 14 readings — Perceptron / Backprop / SVM / LSTM / LeNet / ImageNet
+
+## Flagship Readings
+
+- [LLaMA — smaller params + more tokens let open-source LLMs match GPT-3](https://awesome.papernotes.org/en/era5_genai_explosion/2023_llama/)
+- [DeepSeek-R1 — pure RL teaches an open-source LLM to reason](https://awesome.papernotes.org/en/era5_genai_explosion/2025_deepseek_r1/)
+- [GPT-3 — at 175B, prompting becomes the new programming paradigm](https://awesome.papernotes.org/en/era4_foundation_models/2020_gpt3/)
+- [CLIP — 400M image–text pairs teach vision models to read language](https://awesome.papernotes.org/en/era4_foundation_models/2021_clip/)
+- [Transformer — attention buries the recurrent neural network](https://awesome.papernotes.org/en/era3_attention/2017_transformer/)
+- [BERT — masked language modeling brings pretraining to all of NLP](https://awesome.papernotes.org/en/era3_attention/2018_bert/)
+- [AlexNet — GPU + ReLU + Dropout halve ImageNet Top-5 error](https://awesome.papernotes.org/en/era2_deep_renaissance/2012_alexnet/)
+- [ResNet — deep residual learning unlocks 152-layer networks](https://awesome.papernotes.org/en/era2_deep_renaissance/2015_resnet/)
+- [Perceptron — first hardware neuron that could learn from data](https://awesome.papernotes.org/en/era1_foundations/1958_perceptron/)
+- [Backprop — chain rule turns deep nets from 'untrainable' into optimizable](https://awesome.papernotes.org/en/era1_foundations/1986_backprop/)
+
+## Related Sites
+
+- [AI Paper Notes (English)](https://en.papernotes.org/): 33,000+ top AI conference paper notes
+- [AI Paper Notes Portal](https://home.papernotes.org/en/): Full site directory
+- [Paper Notes MCP](https://github.com/zhaoyang97/paper-notes-mcp): Local MCP server for AI agents
+- [GitHub Repository](https://github.com/zhaoyang97/awesome-papers): Source repository for Awesome AI Papers
+
+## Optional
+
+- [Sitemap](https://awesome.papernotes.org/en/sitemap.xml): Complete list of English edition URLs
