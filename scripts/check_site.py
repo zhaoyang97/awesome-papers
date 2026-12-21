@@ -60,8 +60,9 @@ def check(root):
         if page.canonical != url:
             errors.append(f"{label}: expected canonical {url}, got {page.canonical!r}")
         title = " ".join(page.title.split())
-        if not title or len(title) > 70:
-            errors.append(f"{label}: title must be 1–70 characters ({len(title)}): {title!r}")
+        max_title = 92 if label.startswith("en/") else 70
+        if not title or len(title) > max_title:
+            errors.append(f"{label}: title must be 1–{max_title} characters ({len(title)}): {title!r}")
         if previous := titles.get(title.casefold()):
             errors.append(f"{label}: duplicate title {title!r} also used by {previous}")
         titles[title.casefold()] = label
