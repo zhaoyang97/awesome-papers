@@ -35,8 +35,50 @@
 {% endblock %}
 
 {% block content %}
+  {% if page %}
+    {% set _src = (page.file.src_uri if page.file else '') %}
+    {% if not page.is_homepage and not _src.endswith('index.md') %}
+<span data-pn-paper-links hidden></span>
+    {% endif %}
+  {% endif %}
   {{ super() }}
   {% include 'partials/reading-paths.html' %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+<script>
+(function () {
+  if (window.__pnPaperLinksLoader) return;
+  window.__pnPaperLinksLoader = true;
+  function applyPaperLinks() {
+    var marker = document.querySelector('[data-pn-paper-links]');
+    if (!marker) return;
+    var article = marker.closest('.md-content__inner') || document.querySelector('.md-content__inner');
+    if (!article) return;
+    var links = article.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (link.classList.contains('headerlink') || link.classList.contains('md-content__button')) continue;
+      if (link.closest('.paper-navigation')) continue;
+      var rawHref = (link.getAttribute('href') || '').trim();
+      if (!rawHref || rawHref.charAt(0) === '#' || /^(?:javascript|mailto|tel):/i.test(rawHref)) continue;
+      try {
+        var resolved = new URL(link.href, location.href);
+        if (resolved.origin === location.origin && resolved.pathname === location.pathname && resolved.search === location.search && resolved.hash) continue;
+      } catch (e) {}
+      link.target = '_blank';
+      var relTokens = (link.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+      if (relTokens.indexOf('noopener') === -1) relTokens.push('noopener');
+      if (relTokens.indexOf('noreferrer') === -1) relTokens.push('noreferrer');
+      link.rel = relTokens.join(' ');
+    }
+  }
+  if (typeof document$ !== 'undefined') document$.subscribe(applyPaperLinks);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyPaperLinks);
+  else applyPaperLinks();
+})();
+</script>
 {% endblock %}
 
 {# Use a localized homepage title without changing the navigation brand. #}
